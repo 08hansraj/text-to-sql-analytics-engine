@@ -169,7 +169,7 @@ http://localhost:8501
 
 ---
 
-## Resume Summary (Project)
+## Summary 
 
 Text-to-SQL Analytics Engine that converts natural language queries into safe, executable SQL over a live MySQL database using Gemini, featuring schema grounding, relationship-aware joins, self-healing execution, and an interactive Streamlit interface.
 
