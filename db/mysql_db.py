@@ -6,7 +6,6 @@ from config import MYSQL_URI
 
 
 
-
-def get_db() -> SQLDatabase:
-"""Create a SQLDatabase connection."""
-return SQLDatabase.from_uri(MYSQL_URI)
+# Create a SQLDatabase connection.
+def get_db() -> SQLDatabase: 
+    return SQLDatabase.from_uri(MYSQL_URI)

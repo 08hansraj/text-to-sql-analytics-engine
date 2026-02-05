@@ -39,31 +39,55 @@ Natural Language Answer (Streamlit UI)
 
 ---
 
+## Project Structure
+
+The codebase follows a modular structure to keep the UI, prompts, SQL logic, database connection, and LLM client cleanly separated.
+
+```
+text_to_sql_engine/
+│
+├── app.py                     # Streamlit entry point
+├── config.py                  # Model, DB, and safety configuration
+├── requirements.txt
+├── README.md
+│
+├── db/
+│   ├── __init__.py
+│   └── mysql_db.py            # MySQL connection (LangChain SQLDatabase)
+│
+├── llm/
+│   ├── __init__.py
+│   └── gemini_client.py       # Gemini LLM client
+│
+├── prompts/
+│   ├── __init__.py
+│   └── templates.py           # SQL generation, SQL fix, and answer prompts
+│
+├── core/
+│   ├── __init__.py
+│   ├── sql_cleaner.py         # Removes code fences and cleans SQL
+│   ├── sql_safety.py          # SELECT-only enforcement
+│   ├── sql_generation.py      # Schema-grounded SQL generation chain
+│   ├── sql_execution.py       # Safe execution + retry + SQL auto-fix
+│   └── qa_engine.py           # End-to-end question → answer pipeline
+│
+└── ui/
+    ├── __init__.py
+    └── streamlit_app.py       # Streamlit UI + caching
+```
+
+> Note: Python may generate `__pycache__/` folders automatically during execution. These should be ignored in Git.
+
+---
+
 ## Database Design
+Dataset is not included in this repository.
 
 The system follows a fact–dimension style schema.
 
-### Fact Table
 
-* `sales_orders`
 
-### Dimension Tables
-
-* `customers`
-* `products`
-* `regions`
-* `state_regions`
-* `budgets`
-
-### Logical Relationships
-
-* `sales_orders.customer_name_index` → `customers.Customer Index`
-* `sales_orders.product_description_index` → `products.Index`
-* `sales_orders.delivery_region_index` → `regions.id`
-* `regions.state_code` → `state_regions.State Code`
-* `products.Product Name` → `budgets.product_name`
-
-These relationships are injected into the LLM prompt to ensure deterministic and accurate SQL generation.
+The table relationships are injected into the LLM prompt to ensure deterministic and accurate SQL generation.
 
 ---
 
@@ -81,7 +105,7 @@ These relationships are injected into the LLM prompt to ensure deterministic and
 
 ## How to Run the Project
 
-### 1. Clone the Repository
+### 1) Clone the Repository
 
 ```bash
 git clone https://github.com/<your-username>/text-to-sql-analytics-engine.git
@@ -90,7 +114,20 @@ cd text-to-sql-analytics-engine
 
 ---
 
-### 2. Install Dependencies
+### 2) Create and Activate Virtual Environment (Recommended)
+
+Recommended Python version: **3.10 or 3.11**
+
+**Windows (PowerShell):**
+
+```powershell
+python -m venv venv
+venv\Scripts\activate
+```
+
+---
+
+### 3) Install Dependencies
 
 ```bash
 pip install -r requirements.txt
@@ -98,11 +135,11 @@ pip install -r requirements.txt
 
 ---
 
-### 3. Set Gemini API Key
+### 4) Set Gemini API Key
 
-**Windows (Command Prompt):**
+**Windows (PowerShell):**
 
-```bat
+```powershell
 setx GOOGLE_API_KEY "YOUR_API_KEY"
 ```
 
@@ -116,9 +153,9 @@ Restart the terminal after setting the environment variable.
 
 ---
 
-### 4. Configure Database Connection
+### 5) Configure Database Connection
 
-Ensure MySQL is running locally and update the connection string in `app.py` if required:
+Ensure MySQL is running locally and update the connection string in `config.py` if required:
 
 ```python
 mysql+pymysql://root:<password>@localhost:3306/text_to_sql
@@ -126,10 +163,12 @@ mysql+pymysql://root:<password>@localhost:3306/text_to_sql
 
 ---
 
-### 5. Run the Streamlit App
+### 6) Run the Streamlit App
+
+Always run Streamlit using `python -m` to avoid environment conflicts.
 
 ```bash
-streamlit run app.py
+python -m streamlit run app.py
 ```
 
 Open the browser at:
@@ -137,15 +176,6 @@ Open the browser at:
 ```
 http://localhost:8501
 ```
-
----
-
-## Example Queries
-
-* What is the total sales amount for customer with customer_index = 1?
-* Show total sales by customer name
-* Which regions have the highest sales?
-* What is the sales contribution by product?
 
 ---
 
@@ -169,9 +199,9 @@ http://localhost:8501
 
 ---
 
-## Summary 
+## Resume Summary (Project)
 
-Text-to-SQL Analytics Engine that converts natural language queries into safe, executable SQL over a live MySQL database using Gemini, featuring schema grounding, relationship-aware joins, self-healing execution, and an interactive Streamlit interface.
+A Text-to-SQL Analytics Engine that converts natural language questions into safe, executable SQL over a live MySQL database using Gemini, featuring schema grounding, relationship-aware joins, self-healing execution, and an interactive Streamlit interface.
 
 ---
 

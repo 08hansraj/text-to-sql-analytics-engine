@@ -1,23 +1,18 @@
 # config.py
 
-
 # LLM
 GEMINI_MODEL = "models/gemini-flash-latest"
 GEMINI_TEMPERATURE = 0
 
-
 # MySQL connection
 MYSQL_URI = "mysql+pymysql://root:12345@localhost:3306/text_to_sql"
 
-
 # SQL safety
 FORBIDDEN_SQL = [
-"DROP", "DELETE", "UPDATE", "INSERT",
-"ALTER", "TRUNCATE", "CREATE", "REPLACE"
+    "DROP", "DELETE", "UPDATE", "INSERT",
+    "ALTER", "TRUNCATE", "CREATE", "REPLACE"
 ]
 
-
-# Relationships (keep this high-level, not column dump)
 RELATIONSHIPS = """
 Logical Relationships:
 - sales_orders.customer_name_index joins customers.`Customer Index`
